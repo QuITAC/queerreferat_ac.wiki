@@ -1,13 +1,16 @@
 # Architecture
 
 ```mermaid
-flowchart TB
+flowchart LR
 
-    proxy(reverse proxy <br> traefik)
+    subgraph Proxy
+        proxy(reverse proxy <br> traefik)
+    end
 
     subgraph Wordpress
         wp(WP) --- wpdb(WP DB <br> MySQL)
     end
+
     subgraph Authentik
         auth(Authentik Server) --- authdb(Authentik DB <br> PostgreSQL)
         auth ---authwork(Authentik Worker)
@@ -22,10 +25,12 @@ flowchart TB
     end
 
     subgraph monitoring
-        gf(Grafana) --- loki(Loki)
+        gf(Monitoring Frontend <br> Grafana) --- loki(Log Aggregator <br> Loki)
+        gf --- prom(Metric Database <br> Prometheus) 
     end
 
-
+    prom --- ne(Metrics exporter <br> node exporter)
+    loki --- lokiplug(Loki Docker Plugin <br> Log Collection Plugin)
 
     auth -- authenticates admins --- wp
     proxy --all unauthenticated users --- wp
@@ -35,7 +40,11 @@ flowchart TB
     auth --authenticates users and groups --- nc
 
     proxy -- serve frontend to authenticated it admins --- gf
-    auth --authenticates it --- gf
-
+    auth --authenticates IT --- gf
+    
+    Nextcloud -- gets logs --- lokiplug
+    Wordpress -- gets logs --- lokiplug
+    Authentik -- gets logs --- lokiplug
+    Proxy -- gets logs --- lokiplug
 
 ```
