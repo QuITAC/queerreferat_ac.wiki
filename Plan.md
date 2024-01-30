@@ -16,7 +16,7 @@ timeline
         No plans yet
 ```
 
-We are currently in phase 1, sub-phase 3 (development).
+We are currently in phase 1.4 (Testing in the Large).
 In subphase 1 we have gathered the following feedback externally and internally:
 
 * SSO solution
@@ -69,6 +69,7 @@ flowchart LR
  authentik(authentik)
  nextcloud(nextcloud)
  wordpress(wordpress)
+ grafana(grafana)
 
  traefik <--> authentik
  User:::hidden -- users --> traefik
@@ -76,6 +77,10 @@ flowchart LR
  authentik -. internal users .-> nextcloud
  traefik -- publicly shared resources --> nextcloud
  authentik  -.  website admins.-> wordpress
+ traefik <--> grafana
+ authentik -. admins .-> grafana
+
 ```
 
-In phase 1.3 we noticed that nextclouds talk feature can be used to replace slack. We therefore go with that one first and integrate it into phase 1.
+In phase 1.3 we noticed that nextclouds talk feature could be used to replace slack. We therefore might integrate it into phase 1.
+In phase 1.4 we added a monitoring stack to better observe resource metrics and logs.
