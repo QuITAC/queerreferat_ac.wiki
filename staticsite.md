@@ -64,7 +64,6 @@ Then on github go to the repo > settings > deploy keys > add new key and add the
 
 you can then clone with
 
-```
+```bash
 git clone github.com-<REPO-IDENTIFIER>:QuITAC/<the-repo>.git
 ```
-
