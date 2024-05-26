@@ -2,6 +2,8 @@
 
 ### deploy script
 
+Used as forced command for the `quitac` user.
+
 ```sh
 #!/bin/sh
 
