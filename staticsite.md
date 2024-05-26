@@ -24,6 +24,23 @@ As an admin user you can switch to the quitac user with
 sudo su quitac
 ```
 
+To achieve this at the following to `/etc/ssh/sshd_config.d/local.conf`
+
+```ssh
+Match User quitac
+  DisableForwarding yes
+  ForceCommand /home/quitac/deploy.sh
+```
+
+Then add a deploy.sh in the quitac with the commands you want to remotly execute i.e. a git pull and docker redeploy and such.
+you can then execute this with
+
+``` console
+ssh quitac@<sever-address> <arguments>
+```
+
+provided your ssh public key has been added to quitacs authorized_keys file.
+
 ## Installation
 
 ### Docker
