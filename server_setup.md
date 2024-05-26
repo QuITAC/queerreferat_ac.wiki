@@ -1,5 +1,28 @@
 # Server Setup
 
+### deploy script
+
+```sh
+#!/bin/sh
+
+set -o errexit
+
+case "$SSH_ORIGINAL_COMMAND" in
+static-site | open-web-calendar)  # list of existing repositories
+        cd "$SSH_ORIGINAL_COMMAND"
+        git pull --ff
+        docker compose down
+        docker compose up -d
+        ;;
+'')
+        echo 'must specify repository to update' >&2
+        ;;
+*)
+        echo "error: don't know about '$SSH_ORIGINAL_COMMAND'" >&2
+        ;;
+esac
+```
+
 ### UFW
 ```bash
 sudo apt install ufw 
